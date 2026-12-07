@@ -290,3 +290,45 @@ export async function getCategoryPage(slug: CategorySlug, page: number) {
 
   return { items, totalPages: Math.min(data.total_pages, 500) }
 }
+
+export async function searchAll(query: string, page: number) {
+  'use cache'
+  const data = await tmdb<{
+    results: (ListResult & { media_type: string })[]
+    total_pages: number
+  }>(`/search/multi?query=${encodeURIComponent(query)}&page=${page}`)
+
+  const items: CardItem[] = data.results
+    .filter((r) => r.media_type === 'movie' || r.media_type === 'tv')
+    .map((r) => ({
+      id: r.id,
+      href: `/${r.media_type}/${r.id}`,
+      title: r.title ?? r.name ?? '',
+      posterPath: r.poster_path,
+      badge: r.media_type === 'tv' ? 'TV' : 'HD',
+      meta: (r.release_date ?? r.first_air_date ?? '').slice(0, 4),
+      showClock: false,
+    }))
+
+  return { items, totalPages: Math.min(data.total_pages, 500) }
+}
+
+export async function getDiscoverPage(filter: string, page: number) {
+  'use cache'
+  const data = await tmdb<{ results: ListResult[]; total_pages: number }>(
+    `/discover/movie?${filter}&sort_by=popularity.desc&page=${page}`,
+  )
+
+  const items: CardItem[] = data.results.map((r) => ({
+    id: r.id,
+    href: `/movie/${r.id}`,
+    title: r.title ?? '',
+    posterPath: r.poster_path,
+    badge: 'HD',
+    meta: (r.release_date ?? '').slice(0, 4),
+    showClock: false,
+  }))
+
+  return { items, totalPages: Math.min(data.total_pages, 500) }
+}
+
