@@ -13,9 +13,9 @@ const leftLinks = [
 ]
 
 const rightLinks = [
-  { label: 'Movies', href: '#' },
-  { label: 'Series', href: '#' },
-  { label: 'Animation', href: '#' },
+    { label: 'Movies', href: '/browse/movies' },
+  { label: 'Series', href: '/browse/series' },
+  { label: 'Animation', href: '/browse/animation' },
 ]
 
 function Logo() {

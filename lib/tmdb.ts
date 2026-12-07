@@ -243,4 +243,50 @@ export async function getSeasonEpisodes(id: number, season: number) {
   'use cache'
   const data = await tmdb<{ episodes: Episode[] }>(`/tv/${id}/season/${season}`)
   return data.episodes.map(({ id, episode_number, name }) => ({ id, episode_number, name }))
+
+}
+
+export const CATEGORIES = {
+  trending: { title: 'Trending', type: 'movie', path: '/trending/movie/week' },
+  'new-movies': { title: 'New Release - Movies', type: 'movie', path: '/movie/now_playing' },
+  'new-series': { title: 'New Release - Series', type: 'tv', path: '/tv/on_the_air' },
+  movies: { title: 'Movies', type: 'movie', path: '/movie/popular' },
+  series: { title: 'Series', type: 'tv', path: '/tv/popular' },
+  animation: {
+    title: 'Animation',
+    type: 'movie',
+    path: '/discover/movie?with_genres=16&sort_by=popularity.desc',
+  },
+} as const
+
+export type CategorySlug = keyof typeof CATEGORIES
+
+type ListResult = {
+  id: number
+  title?: string
+  name?: string
+  poster_path: string | null
+  release_date?: string
+  first_air_date?: string
+}
+
+export async function getCategoryPage(slug: CategorySlug, page: number) {
+  'use cache'
+  const { type, path } = CATEGORIES[slug]
+  const separator = path.includes('?') ? '&' : '?'
+  const data = await tmdb<{ results: ListResult[]; page: number; total_pages: number }>(
+    `${path}${separator}page=${page}`,
+  )
+
+  const items: CardItem[] = data.results.map((r) => ({
+    id: r.id,
+    href: `/${type}/${r.id}`,
+    title: r.title ?? r.name ?? '',
+    posterPath: r.poster_path,
+    badge: 'HD',
+    meta: (r.release_date ?? r.first_air_date ?? '').slice(0, 4),
+    showClock: false,
+  }))
+
+  return { items, totalPages: Math.min(data.total_pages, 500) }
 }

@@ -1,12 +1,15 @@
 'use client'
+
 import Link from 'next/link'
 import { ArrowRightOutlined } from '@ant-design/icons'
 
 export default function SectionHeader({
   title,
+  href = '#',
   children,
 }: {
   title: string
+  href?: string
   children?: React.ReactNode
 }) {
   return (
@@ -16,7 +19,7 @@ export default function SectionHeader({
         {children}
       </div>
       <Link
-        href="#"
+        href={href}
         className="group flex shrink-0 items-center gap-1 text-sm text-white/60 transition hover:text-white"
       >
         View all

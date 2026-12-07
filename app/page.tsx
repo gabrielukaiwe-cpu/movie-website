@@ -38,7 +38,7 @@ export default async function Home() {
       <RecentlyUpdated shows={recentShows} />
 
       <section className="mx-auto max-w-6xl px-4 py-8 md:px-8">
-        <SectionHeader title="Trending" />
+                <SectionHeader title="Trending" href="/browse/trending" />
         <div className="grid gap-6 md:grid-cols-3">
           {trendingMovies.map((movie) => (
             <TrendingCard key={movie.id} movie={movie} />
@@ -47,7 +47,7 @@ export default async function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-8 md:px-8">
-        <SectionHeader title="New Release - Movies" />
+        <SectionHeader title="New Release - Movies" href="/browse/new-movies" />
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-4">
           {newMovies.map((movie) => (
             <PosterCard
@@ -64,7 +64,7 @@ export default async function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-8 md:px-8">
-        <SectionHeader title="New Release - Series" />
+        <SectionHeader title="New Release - Series" href="/browse/new-series" />
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-4">
           {newShows.map((show) => {
             const ep = show.last_episode_to_air
