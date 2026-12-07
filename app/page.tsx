@@ -21,11 +21,12 @@ export default async function Home() {
 
   const withBackdrop = trending.filter((m) => m.backdrop_path)
 
-  const [heroMovies, trendingMovies, recentShows, newMovies] = await Promise.all([
+  const [heroMovies, trendingMovies, recentShows, newMovies, newShows] = await Promise.all([
     Promise.all(withBackdrop.slice(0, 5).map((m) => getMovieDetails(m.id))),
     Promise.all(withBackdrop.slice(5, 8).map((m) => getMovieDetails(m.id))),
     Promise.all(onTheAir.slice(0, 10).map((s) => getShowDetails(s.id))),
     Promise.all(nowPlaying.slice(0, 4).map((m) => getMovieDetails(m.id))),
+    Promise.all(onTheAir.slice(10, 14).map((s) => getShowDetails(s.id))),
   ])
 
   return (
@@ -56,6 +57,26 @@ export default async function Home() {
               showClock
             />
           ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-8 md:px-8">
+        <SectionHeader title="New Release - Series" />
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-4">
+          {newShows.map((show) => {
+            const ep = show.last_episode_to_air
+            return (
+              <PosterCard
+                key={show.id}
+                href={`/tv/${show.id}`}
+                title={show.name}
+                posterPath={show.poster_path}
+                badge="HD"
+                meta={`Season ${ep?.season_number ?? 1}`}
+                corner={ep ? `EP ${ep.episode_number}` : undefined}
+              />
+            )
+          })}
         </div>
       </section>
     </main>
