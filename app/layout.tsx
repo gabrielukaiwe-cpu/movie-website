@@ -3,7 +3,7 @@ import { Suspense } from 'react'
 import { Poppins } from 'next/font/google'
 import './globals.css'
 import Providers from './providers'
-
+import Navbar from '@/components/Navbar'
 const poppins = Poppins({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
@@ -11,7 +11,7 @@ const poppins = Poppins({
 })
 
 export const metadata: Metadata = {
-  title: 'Movie Website',
+  title: 'ReelHub',
   description: 'Discover trending movies and series, powered by TMDB.',
 }
 
@@ -22,7 +22,10 @@ export default function RootLayout({
     <html lang="en" className={`${poppins.variable} antialiased`}>
       <body className="min-h-screen">
         <Suspense fallback={null}>
-          <Providers>{children}</Providers>
+                    <Providers>
+            <Navbar />
+            {children}
+          </Providers>
         </Suspense>
       </body>
     </html>
