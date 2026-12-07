@@ -11,7 +11,6 @@ import {
 } from '@ant-design/icons'
 import { IMAGE_URL } from '@/lib/constants'
 import type { MovieDetails } from '@/lib/tmdb'
-
 import { formatRuntime } from '@/lib/format'
 
 export default function Hero({ movies }: { movies: MovieDetails[] }) {
@@ -26,22 +25,8 @@ export default function Hero({ movies }: { movies: MovieDetails[] }) {
 
   const movie = movies[active]
 
-  const buttons = (
-    <div className="flex gap-3">
-      <Link
-        href={`/movie/${movie.id}`}
-        className="flex items-center gap-2 rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700"
-      >
-        Watch Now <PlayCircleFilled />
-      </Link>
-      <button className="flex items-center gap-2 rounded-md border border-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand/20">
-        Watch Later <ClockCircleOutlined />
-      </button>
-    </div>
-  )
-
   return (
-    <section className="relative h-[75vh] max-h-[720px] min-h-[520px] w-full overflow-hidden">
+    <section className="relative w-full overflow-hidden">
       {/* Background images (fade between slides) */}
       {movies.map((m, i) => (
         <Image
@@ -61,15 +46,25 @@ export default function Hero({ movies }: { movies: MovieDetails[] }) {
       <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-black/10" />
       <div className="absolute inset-0 bg-linear-to-r from-black/70 to-transparent" />
 
-    
+      {/* Content: normal flow, so nothing overlaps */}
+      <div key={movie.id} className="relative mx-auto max-w-6xl px-4 pb-20 pt-32 md:px-8 md:pt-48">
+        <div className="mb-10 flex justify-center gap-3 motion-safe:animate-fade-up">
+          <Link
+            href={`/movie/${movie.id}`}
+            className="flex items-center gap-2 rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700"
+          >
+            Watch Now <PlayCircleFilled />
+          </Link>
+          <button className="flex items-center gap-2 rounded-md border border-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand/20">
+            Watch Later <ClockCircleOutlined />
+          </button>
+        </div>
 
-      {/* Movie info */}
-      <div key={movie.id} className="absolute inset-x-0 bottom-16 mx-auto max-w-6xl px-4 md:px-8">
-        <h1 className="text-3xl font-bold motion-safe:animate-fade-up md:text-5xl">
+        <h1 className="text-3xl font-bold motion-safe:animate-fade-up [animation-delay:100ms] md:text-5xl">
           {movie.title}
         </h1>
 
-        <div className="mt-4 flex flex-wrap items-center gap-2 text-sm motion-safe:animate-fade-up [animation-delay:100ms]">
+        <div className="mt-4 flex flex-wrap items-center gap-2 text-sm motion-safe:animate-fade-up [animation-delay:200ms]">
           {movie.genres.slice(0, 3).map((g) => (
             <span key={g.id} className="rounded-full bg-white px-3 py-1 text-xs font-medium text-black">
               {g.name}
@@ -86,14 +81,9 @@ export default function Hero({ movies }: { movies: MovieDetails[] }) {
           </span>
         </div>
 
-        <p className="mt-4 line-clamp-3 max-w-xl text-sm text-white/80 motion-safe:animate-fade-up [animation-delay:200ms] md:text-base">
+        <p className="mt-4 line-clamp-3 max-w-xl text-sm text-white/80 motion-safe:animate-fade-up [animation-delay:300ms] md:text-base">
           {movie.overview}
         </p>
-
-        {/* Buttons under the text (mobile only) */}
-              <div className="mt-6 motion-safe:animate-fade-up [animation-delay:300ms]">
-          {buttons}
-        </div>
       </div>
 
       {/* Slide dots */}
