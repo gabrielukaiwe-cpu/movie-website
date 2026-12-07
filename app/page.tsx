@@ -1,6 +1,7 @@
 import Hero from '@/components/Hero'
 import PosterCard from '@/components/PosterCard'
 import RecentlyUpdated from '@/components/RecentlyUpdated'
+import Recommended from '@/components/Recommended'
 import SectionHeader from '@/components/SectionHeader'
 import TrendingCard from '@/components/TrendingCard'
 import { formatRuntime } from '@/lib/format'
@@ -8,15 +9,17 @@ import {
   getMovieDetails,
   getNowPlayingMovies,
   getOnTheAirShows,
+  getRecommended,
   getShowDetails,
   getTrendingMovies,
 } from '@/lib/tmdb'
 
 export default async function Home() {
-  const [trending, onTheAir, nowPlaying] = await Promise.all([
+  const [trending, onTheAir, nowPlaying, recommended] = await Promise.all([
     getTrendingMovies(),
     getOnTheAirShows(),
     getNowPlayingMovies(),
+    getRecommended(),
   ])
 
   const withBackdrop = trending.filter((m) => m.backdrop_path)
@@ -30,7 +33,7 @@ export default async function Home() {
   ])
 
   return (
-    <main>
+    <main className="pb-16">
       <Hero movies={heroMovies} />
       <RecentlyUpdated shows={recentShows} />
 
@@ -79,6 +82,8 @@ export default async function Home() {
           })}
         </div>
       </section>
+
+      <Recommended data={recommended} />
     </main>
   )
 }
