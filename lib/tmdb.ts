@@ -242,5 +242,5 @@ export type Episode = { id: number; episode_number: number; name: string }
 export async function getSeasonEpisodes(id: number, season: number) {
   'use cache'
   const data = await tmdb<{ episodes: Episode[] }>(`/tv/${id}/season/${season}`)
-  return data.episodes
+  return data.episodes.map(({ id, episode_number, name }) => ({ id, episode_number, name }))
 }
