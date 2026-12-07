@@ -143,3 +143,104 @@ export async function getRecommended() {
 
   return { Movies: movieCards, Series: showCards, Animation: animationCards }
 }
+
+type RawFull = {
+  id: number
+  title?: string
+  name?: string
+  overview: string
+  poster_path: string | null
+  release_date?: string
+  first_air_date?: string
+  runtime?: number
+  episode_run_time?: number[]
+  vote_average: number
+  genres: { id: number; name: string }[]
+  production_countries: { name: string }[]
+  production_companies: { name: string }[]
+  seasons?: { season_number: number; name: string; episode_count: number }[]
+  videos: { results: { key: string; site: string; type: string }[] }
+  credits: { cast: { name: string }[] }
+  recommendations: {
+    results: {
+      id: number
+      title?: string
+      name?: string
+      poster_path: string | null
+      release_date?: string
+      first_air_date?: string
+    }[]
+  }
+}
+
+export type FullDetails = {
+  type: 'movie' | 'tv'
+  id: number
+  title: string
+  overview: string
+  posterPath: string | null
+  date: string
+  runtime: number | null
+  rating: number
+  genres: { id: number; name: string }[]
+  countries: string[]
+  production: string[]
+  cast: string[]
+  trailerKey: string | null
+  seasons: { number: number; name: string; episodes: number }[]
+  similar: CardItem[]
+}
+
+async function getFull(type: 'movie' | 'tv', id: number): Promise<FullDetails> {
+  const raw = await tmdb<RawFull>(
+    `/${type}/${id}?append_to_response=videos,credits,recommendations`,
+  )
+  const youtube = raw.videos.results.filter((v) => v.site === 'YouTube')
+  const trailer = youtube.find((v) => v.type === 'Trailer') ?? youtube[0]
+
+  return {
+    type,
+    id: raw.id,
+    title: raw.title ?? raw.name ?? '',
+    overview: raw.overview,
+    posterPath: raw.poster_path,
+    date: raw.release_date ?? raw.first_air_date ?? '',
+    runtime: raw.runtime ?? raw.episode_run_time?.[0] ?? null,
+    rating: raw.vote_average,
+    genres: raw.genres,
+    countries: raw.production_countries.map((c) => c.name),
+    production: raw.production_companies.slice(0, 2).map((c) => c.name),
+    cast: raw.credits.cast.slice(0, 5).map((c) => c.name),
+    trailerKey: trailer?.key ?? null,
+    seasons: (raw.seasons ?? [])
+      .filter((s) => s.season_number > 0)
+      .map((s) => ({ number: s.season_number, name: s.name, episodes: s.episode_count })),
+    similar: raw.recommendations.results.slice(0, 8).map((r) => ({
+      id: r.id,
+      href: `/${type}/${r.id}`,
+      title: r.title ?? r.name ?? '',
+      posterPath: r.poster_path,
+      badge: 'HD',
+      meta: (r.release_date ?? r.first_air_date ?? '').slice(0, 4),
+      showClock: false,
+    })),
+  }
+}
+
+export async function getMovieFull(id: number) {
+  'use cache'
+  return getFull('movie', id)
+}
+
+export async function getShowFull(id: number) {
+  'use cache'
+  return getFull('tv', id)
+}
+
+export type Episode = { id: number; episode_number: number; name: string }
+
+export async function getSeasonEpisodes(id: number, season: number) {
+  'use cache'
+  const data = await tmdb<{ episodes: Episode[] }>(`/tv/${id}/season/${season}`)
+  return data.episodes
+}
