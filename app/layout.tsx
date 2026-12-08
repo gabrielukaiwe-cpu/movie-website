@@ -20,8 +20,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${poppins.variable} antialiased`}>
-      <body className="min-h-screen">
+        <html lang="en" className={`${poppins.variable} antialiased`} suppressHydrationWarning>
+            <body className="min-h-screen" suppressHydrationWarning>
         <Suspense fallback={null}>
                     <Providers>
             <Navbar />
