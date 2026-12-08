@@ -3,8 +3,11 @@
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useState } from 'react'
-import { Drawer, Dropdown } from 'antd'
-import { BellOutlined, DownOutlined, HeartOutlined, MenuOutlined, SearchOutlined } from '@ant-design/icons'
+import { Avatar, Drawer, Dropdown } from 'antd'
+import { DownOutlined, HeartOutlined, MenuOutlined, SearchOutlined } from '@ant-design/icons'
+import AuthModal from '@/components/AuthModal'
+import NotificationBell from '@/components/NotificationBell'
+import { useAuth } from '@/lib/auth'
 import { COUNTRIES, GENRES } from '@/lib/constants'
 
 const browseLinks = [
@@ -12,6 +15,8 @@ const browseLinks = [
   { label: 'Series', href: '/browse/series' },
   { label: 'Animation', href: '/browse/animation' },
 ]
+
+const menuStyle = { maxHeight: 360, overflowY: 'auto' as const, overflowX: 'hidden' as const }
 
 function Logo() {
   return (
@@ -25,7 +30,11 @@ function Logo() {
 export default function Navbar() {
   const pathname = usePathname()
   const router = useRouter()
+  const { user, logOut } = useAuth()
   const [open, setOpen] = useState(false)
+  const [authMode, setAuthMode] = useState<'login' | 'signup' | null>(null)
+
+  const firstName = user?.name.split(' ')[0]
 
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href))
 
@@ -39,13 +48,21 @@ export default function Navbar() {
   const genreMenu = {
     items: GENRES.map((g) => ({ key: String(g.id), label: g.name })),
     onClick: ({ key }: { key: string }) => router.push(`/genre/${key}`),
-    style: { maxHeight: 360, overflowY: 'auto' as const },
+    style: menuStyle,
   }
 
   const countryMenu = {
     items: COUNTRIES.map((c) => ({ key: c.code.toLowerCase(), label: c.name })),
     onClick: ({ key }: { key: string }) => router.push(`/country/${key}`),
-    style: { maxHeight: 360, overflowY: 'auto' as const },
+    style: menuStyle,
+  }
+
+  const accountMenu = {
+    items: [
+      { key: 'my-list', label: 'My List' },
+      { key: 'logout', label: 'Log out', danger: true },
+    ],
+    onClick: ({ key }: { key: string }) => (key === 'logout' ? logOut() : router.push('/my-list')),
   }
 
   const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
@@ -54,6 +71,11 @@ export default function Navbar() {
     if (!q) return
     setOpen(false)
     router.push(`/search?q=${encodeURIComponent(q)}`)
+  }
+
+  const openAuth = () => {
+    setOpen(false)
+    setAuthMode('login')
   }
 
   const searchBar = (
@@ -118,14 +140,32 @@ export default function Navbar() {
           </ul>
         </div>
 
-        <div className="flex items-center gap-4">
-                    <Link href="/my-list" className={linkClass(isActive('/my-list'))}>
+        <div className="flex items-center gap-6">
+          <Link href="/my-list" className={linkClass(isActive('/my-list'))}>
             <HeartOutlined /> My List
           </Link>
-          <Link href="#" className="text-sm text-white/80 hover:text-white">Login/Signup</Link>
-          <button aria-label="Notifications" className="text-white/80 hover:text-white">
-            <BellOutlined />
-          </button>
+
+          {user ? (
+            <Dropdown menu={accountMenu} placement="bottomRight">
+              <button className="flex items-center gap-2 text-sm text-white/80 transition hover:text-white">
+                <Avatar size={28} style={{ backgroundColor: '#FF0000' }}>
+                  {user.name[0].toUpperCase()}
+                </Avatar>
+                Hi, {firstName}
+                <DownOutlined className="text-[10px]" />
+              </button>
+            </Dropdown>
+          ) : (
+            <button
+              type="button"
+              onClick={openAuth}
+              className="text-sm text-white/80 transition hover:text-white"
+            >
+              Login/Signup
+            </button>
+          )}
+
+          <NotificationBell />
         </div>
       </nav>
 
@@ -136,14 +176,24 @@ export default function Navbar() {
             <MenuOutlined />
           </button>
           <Logo />
-          <button aria-label="Notifications" className="text-xl text-white/80">
-            <BellOutlined />
-          </button>
+          <NotificationBell />
         </div>
         {searchBar}
       </div>
 
       <Drawer title={<Logo />} placement="left" open={open} onClose={() => setOpen(false)}>
+        {user && (
+          <div className="mb-6 flex items-center gap-3">
+            <Avatar size={40} style={{ backgroundColor: '#FF0000' }}>
+              {user.name[0].toUpperCase()}
+            </Avatar>
+            <div>
+              <p className="text-sm font-medium">Hi, {firstName}</p>
+              <p className="text-xs text-white/50">{user.email}</p>
+            </div>
+          </div>
+        )}
+
         <ul className="flex flex-col gap-5">
           <li>
             <Link href="/" onClick={() => setOpen(false)} className={linkClass(isActive('/'))}>
@@ -157,15 +207,28 @@ export default function Navbar() {
               </Link>
             </li>
           ))}
-                      <li>
+          <li>
             <Link href="/my-list" onClick={() => setOpen(false)} className={linkClass(isActive('/my-list'))}>
               <HeartOutlined /> My List
             </Link>
           </li>
           <li>
-            <Link href="#" onClick={() => setOpen(false)} className="text-sm text-white/80">
-              Login/Signup
-            </Link>
+            {user ? (
+              <button
+                type="button"
+                onClick={() => {
+                  logOut()
+                  setOpen(false)
+                }}
+                className="text-sm text-brand"
+              >
+                Log out
+              </button>
+            ) : (
+              <button type="button" onClick={openAuth} className="text-sm text-white/80">
+                Login/Signup
+              </button>
+            )}
           </li>
         </ul>
 
@@ -192,6 +255,13 @@ export default function Navbar() {
           ))}
         </div>
       </Drawer>
+
+      <AuthModal
+        open={authMode !== null}
+        mode={authMode ?? 'login'}
+        onModeChange={setAuthMode}
+        onClose={() => setAuthMode(null)}
+      />
     </header>
   )
 }
