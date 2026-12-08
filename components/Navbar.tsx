@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { Drawer, Dropdown } from 'antd'
-import { BellOutlined, DownOutlined, MenuOutlined, SearchOutlined } from '@ant-design/icons'
+import { BellOutlined, DownOutlined, HeartOutlined, MenuOutlined, SearchOutlined } from '@ant-design/icons'
 import { COUNTRIES, GENRES } from '@/lib/constants'
 
 const browseLinks = [
@@ -119,6 +119,9 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-4">
+                    <Link href="/my-list" className={linkClass(isActive('/my-list'))}>
+            <HeartOutlined /> My List
+          </Link>
           <Link href="#" className="text-sm text-white/80 hover:text-white">Login/Signup</Link>
           <button aria-label="Notifications" className="text-white/80 hover:text-white">
             <BellOutlined />
@@ -154,6 +157,11 @@ export default function Navbar() {
               </Link>
             </li>
           ))}
+                      <li>
+            <Link href="/my-list" onClick={() => setOpen(false)} className={linkClass(isActive('/my-list'))}>
+              <HeartOutlined /> My List
+            </Link>
+          </li>
           <li>
             <Link href="#" onClick={() => setOpen(false)} className="text-sm text-white/80">
               Login/Signup

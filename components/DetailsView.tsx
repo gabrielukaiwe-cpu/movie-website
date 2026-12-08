@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { CalendarOutlined, FieldTimeOutlined, StarFilled } from '@ant-design/icons'
 import PosterCard from '@/components/PosterCard'
 import SaveButton from '@/components/SaveButton'
+import Comments from '@/components/Comments'
 import { IMAGE_URL } from '@/lib/constants'
 import { formatLongDate, formatRuntime } from '@/lib/format'
 import type { FullDetails } from '@/lib/tmdb'
@@ -125,6 +126,7 @@ export default function DetailsView({
           </div>
         </section>
       )}
+            <Comments storageKey={`reelhub-comments-${details.type}-${details.id}`} />
     </main>
   )
 }

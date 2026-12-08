@@ -15,7 +15,8 @@ export default function Providers({ children }: { children: React.ReactNode }) {
           theme={{
             algorithm: theme.darkAlgorithm,
             token: {
-              colorPrimary: '#FF0000',
+                            colorPrimary: '#FF0000',
+              colorLink: '#FFFFFF',
               fontFamily: 'var(--font-poppins)',
             },
           }}
