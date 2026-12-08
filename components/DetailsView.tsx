@@ -1,8 +1,9 @@
 'use client'
 
 import Image from 'next/image'
-import { CalendarOutlined, FieldTimeOutlined, HeartOutlined, StarFilled } from '@ant-design/icons'
+import { CalendarOutlined, FieldTimeOutlined, StarFilled } from '@ant-design/icons'
 import PosterCard from '@/components/PosterCard'
+import SaveButton from '@/components/SaveButton'
 import { IMAGE_URL } from '@/lib/constants'
 import { formatLongDate, formatRuntime } from '@/lib/format'
 import type { FullDetails } from '@/lib/tmdb'
@@ -21,7 +22,12 @@ export default function DetailsView({
     { label: 'Production', value: details.production.join(', ') },
     { label: 'Cast', value: details.cast.join(', ') },
   ].filter((row) => row.value)
-
+  const savedItem = {
+    id: details.id,
+    type: details.type,
+    title: details.title,
+    posterPath: details.posterPath,
+  }
   return (
     <main className="mx-auto max-w-6xl px-4 pb-16 pt-6 md:px-8">
       {/* Trailer player */}
@@ -58,9 +64,10 @@ export default function DetailsView({
         <div>
           <div className="flex flex-wrap items-start justify-between gap-4">
             <h1 className="text-2xl font-bold md:text-3xl">{details.title}</h1>
-            <button className="flex items-center gap-2 rounded-md bg-brand px-4 py-2 text-sm font-medium transition hover:bg-red-700">
-              <HeartOutlined /> Add to Favourite
-            </button>
+                        <div className="flex flex-wrap gap-3">
+              <SaveButton list="favourites" item={savedItem} />
+              <SaveButton list="watchLater" variant="outline" item={savedItem} />
+            </div>
           </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">

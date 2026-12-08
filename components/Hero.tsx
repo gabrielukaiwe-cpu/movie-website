@@ -12,7 +12,7 @@ import {
 import { IMAGE_URL } from '@/lib/constants'
 import type { MovieDetails } from '@/lib/tmdb'
 import { formatRuntime } from '@/lib/format'
-
+import SaveButton from '@/components/SaveButton'
 export default function Hero({ movies }: { movies: MovieDetails[] }) {
   const [active, setActive] = useState(0)
 
@@ -55,9 +55,11 @@ export default function Hero({ movies }: { movies: MovieDetails[] }) {
           >
             Watch Now <PlayCircleFilled />
           </Link>
-          <button className="flex items-center gap-2 rounded-md border border-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand/20">
-            Watch Later <ClockCircleOutlined />
-          </button>
+                   <SaveButton
+            list="watchLater"
+            variant="outline"
+            item={{ id: movie.id, type: 'movie', title: movie.title, posterPath: movie.poster_path }}
+          />
         </div>
 
         <h1 className="text-3xl font-bold motion-safe:animate-fade-up [animation-delay:100ms] md:text-5xl">
