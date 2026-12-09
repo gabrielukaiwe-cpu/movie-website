@@ -1,15 +1,21 @@
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
+import Loading from '@/app/loading'
 import ListingPage from '@/components/ListingPage'
 import { searchAll } from '@/lib/tmdb'
 
-type Props = { searchParams: Promise<{ q?: string; page?: string }> }
+type SearchParams = Promise<{ q?: string; page?: string }>
 
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: SearchParams
+}): Promise<Metadata> {
   const { q } = await searchParams
   return { title: q ? `Search: ${q} | ReelHub` : 'Search | ReelHub' }
 }
 
-export default async function SearchPage({ searchParams }: Props) {
+async function SearchResults({ searchParams }: { searchParams: SearchParams }) {
   const { q = '', page: pageParam } = await searchParams
   const query = q.trim()
   const page = Math.min(Math.max(Number(pageParam) || 1, 1), 500)
@@ -36,5 +42,13 @@ export default async function SearchPage({ searchParams }: Props) {
       totalPages={totalPages}
       emptyText="No movies or series found. Try another name."
     />
+  )
+}
+
+export default function SearchPage({ searchParams }: { searchParams: SearchParams }) {
+  return (
+    <Suspense fallback={<Loading />}>
+      <SearchResults searchParams={searchParams} />
+    </Suspense>
   )
 }
