@@ -28,3 +28,9 @@ body {
     display: none;
   }
 }
+
+html,
+body {
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
