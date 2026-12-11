@@ -30,7 +30,7 @@ export default function DetailsView({
     posterPath: details.posterPath,
   }
   return (
-    <main className="mx-auto max-w-6xl px-4 pb-16 pt-6 md:px-8">
+    <main className="page-container pb-16 pt-6">
       {/* Trailer player */}
       <div className="relative aspect-video overflow-hidden rounded-xl bg-white/5">
         {details.trailerKey ? (

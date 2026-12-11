@@ -13,7 +13,7 @@ export default function SectionHeader({
   children?: React.ReactNode
 }) {
   return (
-    <div className="mb-6 flex items-start justify-between gap-4 sm:items-center md:mb-8">
+    <div className="mb-5 flex items-start justify-between gap-4 sm:items-center md:mb-6">
       <div className="flex min-w-0 flex-wrap items-center gap-3 md:gap-4">
         <h2 className="text-base font-semibold sm:text-lg md:text-xl">{title}</h2>
         {children}

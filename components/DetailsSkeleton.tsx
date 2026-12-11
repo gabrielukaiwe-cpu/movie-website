@@ -4,7 +4,7 @@ export default function DetailsSkeleton() {
   const block = 'animate-pulse rounded bg-white/10'
 
   return (
-    <main className="mx-auto max-w-6xl px-4 pb-16 pt-6 md:px-8">
+    <main className="page-container pb-16 pt-6">
       {/* Trailer box */}
       <div className="aspect-video animate-pulse rounded-xl bg-white/5" />
 

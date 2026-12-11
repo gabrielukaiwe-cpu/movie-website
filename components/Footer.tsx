@@ -10,7 +10,7 @@ const links = [
 export default function Footer() {
   return (
     <footer className="mt-8 border-t border-white/10">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-3 md:px-8">
+      <div className="page-container grid gap-10 py-12 md:grid-cols-3">
         <div>
           <Link href="/" className="text-2xl font-bold tracking-tight">
             <span className="text-brand">Reel</span>Hub
@@ -54,7 +54,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-6xl px-4 py-5 text-xs text-white/40 md:px-8">
+        <p className="page-container py-5 text-xs text-white/40">
           © ReelHub. Built by Gabriel Ukaiwe with Next.js, Tailwind and Ant Design.
         </p>
       </div>

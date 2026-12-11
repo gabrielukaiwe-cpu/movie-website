@@ -16,7 +16,7 @@ export default function ListingPage({
   emptyText?: string
 }) {
   return (
-    <main className="mx-auto max-w-6xl px-4 pb-16 pt-8 md:px-8">
+    <main className="page-container pb-16 pt-8">
       <h1 className="mb-6 text-2xl font-bold md:text-3xl">{title}</h1>
 
       {items.length === 0 ? (

@@ -39,11 +39,11 @@ export default async function Home() {
   ])
 
   return (
-    <main className="pb-16">
+    <main className="pb-8">
       {heroMovies.length > 0 && <Hero movies={heroMovies} />}
       <RecentlyUpdated shows={recentShows} />
 
-      <section className="mx-auto max-w-6xl px-4 py-6 md:px-8 md:py-8">
+      <section className="page-container py-6 md:py-8">
                 <SectionHeader title="Trending" href="/browse/trending" />
         <div className="grid gap-6 md:grid-cols-3">
           {trendingMovies.map((movie) => (
@@ -52,7 +52,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-6 md:px-8 md:py-8">
+      <section className="page-container py-6 md:py-8">
         <SectionHeader title="New Release - Movies" href="/browse/new-movies" />
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-4">
           {newMovies.map((movie) => (
@@ -69,7 +69,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-6 md:px-8 md:py-8">
+      <section className="page-container py-6 md:py-8">
         <SectionHeader title="New Release - Series" href="/browse/new-series" />
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-4">
           {newShows.map((show) => {

@@ -5,7 +5,7 @@ import { formatDate } from '@/lib/format'
 
 export default function RecentlyUpdated({ shows }: { shows: ShowDetails[] }) {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-6 md:px-8 md:py-8">
+    <section className="page-container py-6 md:py-8">
       <h2 className="mb-4 text-lg font-semibold md:text-xl">Recently Updated</h2>
 
       {/* Phones: swipe sideways. Large screens: 5 in a row. Nothing moves by itself. */}

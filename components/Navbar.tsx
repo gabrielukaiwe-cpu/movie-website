@@ -121,15 +121,10 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-black/80 backdrop-blur">
       {/* Desktop */}
-      <nav className="mx-auto hidden h-16 max-w-6xl items-center justify-between gap-8 px-4 md:px-8 xl:flex">
+      <nav className="page-container hidden h-16 items-center justify-between gap-8 xl:flex">
         <Logo />
 
-        {/* Links fade out while searching (their space stays, so nothing jumps) */}
-        <ul
-          className={`flex items-center gap-8 transition-opacity duration-200 ${
-            searchOpen ? 'pointer-events-none opacity-0' : 'opacity-100'
-          }`}
-        >
+        <ul className="flex items-center gap-8">
           <li>
             <Link href="/" className={linkClass(isActive('/'))}>Home</Link>
           </li>
@@ -150,15 +145,7 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-6">
-          {/* The search box floats to the left of the icon, so nothing else moves */}
-          <div className="relative flex items-center">
-            {searchOpen && (
-              <div className="absolute right-full top-1/2 z-10 mr-3 w-[32vw] max-w-md -translate-y-1/2">
-                {searchBar}
-              </div>
-            )}
-            {searchToggle}
-          </div>
+          {searchToggle}
 
           {!user && (
             <Link href="/my-list" className={linkClass(isActive('/my-list'))}>
@@ -191,7 +178,7 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile and tablet */}
-      <div className="px-4 xl:hidden">
+      <div className="page-container xl:hidden">
         <div className="flex h-14 items-center justify-between">
           <div className="flex items-center gap-3">
             <button aria-label="Open menu" onClick={() => setOpen(true)} className="text-xl text-white">
@@ -204,12 +191,16 @@ export default function Navbar() {
             <NotificationBell />
           </div>
         </div>
-        {searchOpen && (
-          <div className="absolute inset-x-0 top-full bg-black/80 px-4 pb-3 pt-1 backdrop-blur">
-            {searchBar}
-          </div>
-        )}
       </div>
+
+      {/* Search bar: drops down UNDER the navbar, so the navbar itself never changes */}
+      {searchOpen && (
+        <div className="absolute inset-x-0 top-full border-b border-white/10 bg-black/85 py-3 backdrop-blur-md">
+          <div className="page-container">
+            <div className="mx-auto w-full md:w-1/2">{searchBar}</div>
+          </div>
+        </div>
+      )}
 
       <Drawer title={<Logo />} placement="left" open={open} onClose={() => setOpen(false)}>
         {user && (

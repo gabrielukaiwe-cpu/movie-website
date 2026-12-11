@@ -34,3 +34,10 @@ body {
   overflow-x: clip;
   overscroll-behavior-x: none;
 }
+/* One page width for EVERYTHING (navbar, pages, footer), so it all lines up.
+   92% of the screen, never wider than 1440px. */
+@utility page-container {
+  width: 92%;
+  max-width: 1440px;
+  margin-inline: auto;
+}

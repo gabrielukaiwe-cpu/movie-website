@@ -30,7 +30,7 @@ export default async function BrowsePage({ params, searchParams }: Props) {
   const { items, totalPages } = await getCategoryPage(category, page)
 
   return (
-    <main className="mx-auto max-w-6xl px-4 pb-16 pt-8 md:px-8">
+    <main className="page-container pb-16 pt-8">
       <h1 className="mb-6 text-2xl font-bold md:text-3xl">{CATEGORIES[category].title}</h1>
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-4">

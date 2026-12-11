@@ -12,7 +12,7 @@ export default function Recommended({ data }: { data: Record<Tab, CardItem[]> })
   const [active, setActive] = useState<Tab>('Movies')
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-8 md:px-8">
+    <section className="page-container py-8">
       <SectionHeader title="Recommended" href={`/browse/${active.toLowerCase()}`}>
         <div className="flex gap-2">
           {tabs.map((tab) => (

@@ -47,7 +47,7 @@ export default function Hero({ movies }: { movies: MovieDetails[] }) {
       <div className="absolute inset-0 bg-linear-to-r from-black/70 to-transparent" />
 
       {/* Content: normal flow, so nothing overlaps */}
-      <div key={movie.id} className="relative mx-auto w-full max-w-6xl px-4 pb-16 pt-24 md:px-8 md:pb-20">
+      <div key={movie.id} className="page-container relative pb-16 pt-24 md:pb-20">
         <div className="mb-6 flex flex-wrap justify-start gap-3 motion-safe:animate-fade-up md:mb-10 md:justify-center">
           <Link
             href={`/movie/${movie.id}`}
