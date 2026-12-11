@@ -24,17 +24,23 @@ export default async function Home() {
 
   const withBackdrop = trending.filter((m) => m.backdrop_path)
 
+  // If TMDB fails for one movie, skip that movie instead of crashing the whole page.
+  async function safeAll<T>(promises: Promise<T>[]) {
+    const results = await Promise.allSettled(promises)
+    return results.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []))
+  }
+
   const [heroMovies, trendingMovies, recentShows, newMovies, newShows] = await Promise.all([
-    Promise.all(withBackdrop.slice(0, 5).map((m) => getMovieDetails(m.id))),
-    Promise.all(withBackdrop.slice(5, 8).map((m) => getMovieDetails(m.id))),
-    Promise.all(onTheAir.slice(0, 5).map((s) => getShowDetails(s.id))),
-    Promise.all(nowPlaying.slice(0, 4).map((m) => getMovieDetails(m.id))),
-    Promise.all(onTheAir.slice(10, 14).map((s) => getShowDetails(s.id))),
+    safeAll(withBackdrop.slice(0, 5).map((m) => getMovieDetails(m.id))),
+    safeAll(withBackdrop.slice(5, 8).map((m) => getMovieDetails(m.id))),
+    safeAll(onTheAir.slice(0, 5).map((s) => getShowDetails(s.id))),
+    safeAll(nowPlaying.slice(0, 4).map((m) => getMovieDetails(m.id))),
+    safeAll(onTheAir.slice(10, 14).map((s) => getShowDetails(s.id))),
   ])
 
   return (
     <main className="pb-16">
-      <Hero movies={heroMovies} />
+      {heroMovies.length > 0 && <Hero movies={heroMovies} />}
       <RecentlyUpdated shows={recentShows} />
 
       <section className="mx-auto max-w-6xl px-4 py-6 md:px-8 md:py-8">
