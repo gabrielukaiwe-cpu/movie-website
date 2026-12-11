@@ -103,12 +103,12 @@ export default function Navbar() {
         placeholder="Search movies......"
         aria-label="Search movies and series"
         onKeyDown={(e) => e.key === 'Escape' && setSearchOpen(false)}
-        className="h-10 w-full rounded-full bg-white pl-5 pr-11 text-sm text-black outline-none placeholder:text-black/50 focus:ring-2 focus:ring-brand"
+        className="h-10 w-full rounded-full border border-white/15 bg-neutral-900/90 pl-5 pr-11 text-sm text-white outline-none backdrop-blur-md placeholder:text-white/50 focus:border-brand"
       />
       <button
         type="submit"
         aria-label="Search"
-        className="absolute right-4 top-1/2 -translate-y-1/2 text-black"
+        className="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white"
       >
         <SearchOutlined />
       </button>
@@ -121,10 +121,15 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-black/80 backdrop-blur">
       {/* Desktop */}
-      <nav className="mx-auto hidden h-16 max-w-7xl items-center justify-between gap-10 px-6 xl:flex">
+      <nav className="mx-auto hidden h-16 max-w-6xl items-center justify-between gap-8 px-4 md:px-8 xl:flex">
         <Logo />
 
-        <ul className="flex items-center gap-8">
+        {/* Links fade out while searching (their space stays, so nothing jumps) */}
+        <ul
+          className={`flex items-center gap-8 transition-opacity duration-200 ${
+            searchOpen ? 'pointer-events-none opacity-0' : 'opacity-100'
+          }`}
+        >
           <li>
             <Link href="/" className={linkClass(isActive('/'))}>Home</Link>
           </li>
@@ -145,8 +150,15 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-6">
-          {searchOpen && <div className="w-64">{searchBar}</div>}
-          {searchToggle}
+          {/* The search box floats to the left of the icon, so nothing else moves */}
+          <div className="relative flex items-center">
+            {searchOpen && (
+              <div className="absolute right-full top-1/2 z-10 mr-3 w-[32vw] max-w-md -translate-y-1/2">
+                {searchBar}
+              </div>
+            )}
+            {searchToggle}
+          </div>
 
           {!user && (
             <Link href="/my-list" className={linkClass(isActive('/my-list'))}>
@@ -181,16 +193,22 @@ export default function Navbar() {
       {/* Mobile and tablet */}
       <div className="px-4 xl:hidden">
         <div className="flex h-14 items-center justify-between">
-          <button aria-label="Open menu" onClick={() => setOpen(true)} className="text-xl text-white">
-            <MenuOutlined />
-          </button>
-          <Logo />
+          <div className="flex items-center gap-3">
+            <button aria-label="Open menu" onClick={() => setOpen(true)} className="text-xl text-white">
+              <MenuOutlined />
+            </button>
+            <Logo />
+          </div>
           <div className="flex items-center gap-4">
             {searchToggle}
             <NotificationBell />
           </div>
         </div>
-        {searchOpen && <div className="pb-3">{searchBar}</div>}
+        {searchOpen && (
+          <div className="absolute inset-x-0 top-full bg-black/80 px-4 pb-3 pt-1 backdrop-blur">
+            {searchBar}
+          </div>
+        )}
       </div>
 
       <Drawer title={<Logo />} placement="left" open={open} onClose={() => setOpen(false)}>
@@ -208,19 +226,19 @@ export default function Navbar() {
 
         <ul className="flex flex-col gap-5">
           <li>
-            <Link href="/" onClick={() => setOpen(false)} className={linkClass(isActive('/'))}>
+            <Link href="/" onClick={() => setOpen(false)} className={`w-fit ${linkClass(isActive('/'))}`}>
               Home
             </Link>
           </li>
           {browseLinks.map((link) => (
             <li key={link.label}>
-              <Link href={link.href} onClick={() => setOpen(false)} className={linkClass(isActive(link.href))}>
+              <Link href={link.href} onClick={() => setOpen(false)} className={`w-fit ${linkClass(isActive(link.href))}`}>
                 {link.label}
               </Link>
             </li>
           ))}
           <li>
-            <Link href="/my-list" onClick={() => setOpen(false)} className={linkClass(isActive('/my-list'))}>
+            <Link href="/my-list" onClick={() => setOpen(false)} className={`w-fit ${linkClass(isActive('/my-list'))}`}>
               <HeartOutlined /> My List
             </Link>
           </li>

@@ -49,14 +49,15 @@ export default function DetailsView({
       </div>
 
       {/* Info */}
-      <section className="mt-10 grid gap-8 md:grid-cols-[220px_1fr]">
-        <div className="relative mx-auto aspect-[2/3] w-48 overflow-hidden rounded-lg md:w-full">
+      <section className="mt-8 grid gap-8 lg:grid-cols-[22%_1fr]">
+        {/* Poster: only on big screens. On phone/tablet the trailer is enough. */}
+        <div className="relative hidden aspect-[2/3] w-full overflow-hidden rounded-lg lg:block">
           {details.posterPath && (
             <Image
               src={`${IMAGE_URL}/w500${details.posterPath}`}
               alt={details.title}
               fill
-              sizes="220px"
+              sizes="22vw"
               className="object-cover"
             />
           )}
@@ -65,20 +66,20 @@ export default function DetailsView({
         <div>
           <div className="flex flex-wrap items-start justify-between gap-4">
             <h1 className="text-2xl font-bold md:text-3xl">{details.title}</h1>
-                        <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3">
               <SaveButton list="favourites" item={savedItem} />
               <SaveButton list="watchLater" variant="outline" item={savedItem} />
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
             {details.genres.slice(0, 3).map((g) => (
               <span key={g.id} className="rounded-full bg-white px-3 py-1 text-xs font-medium text-black">
                 {g.name}
               </span>
             ))}
             {details.date && (
-              <span className="ml-2 flex items-center gap-1 text-white/80">
+              <span className="flex items-center gap-1 text-white/80">
                 <CalendarOutlined /> {details.date.slice(0, 4)}
               </span>
             )}
@@ -94,7 +95,7 @@ export default function DetailsView({
 
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/80">{details.overview}</p>
 
-          <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+          <dl className="mt-6 grid grid-cols-[35%_1fr] gap-x-4 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
             {info.map((row) => (
               <div key={row.label} className="contents">
                 <dt className="text-white/50">{row.label}</dt>
@@ -126,7 +127,7 @@ export default function DetailsView({
           </div>
         </section>
       )}
-            <Comments storageKey={`reelhub-comments-${details.type}-${details.id}`} />
+      <Comments storageKey={`reelhub-comments-${details.type}-${details.id}`} />
     </main>
   )
 }

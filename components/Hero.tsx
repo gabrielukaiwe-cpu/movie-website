@@ -51,7 +51,7 @@ export default function Hero({ movies }: { movies: MovieDetails[] }) {
         <div className="mb-6 flex flex-wrap justify-start gap-3 motion-safe:animate-fade-up md:mb-10 md:justify-center">
           <Link
             href={`/movie/${movie.id}`}
-            className="flex items-center gap-2 rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700"
+            className="flex items-center justify-center gap-2 rounded-md bg-brand px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-red-700 sm:px-5 sm:text-sm"
           >
             Watch Now <PlayCircleFilled />
           </Link>
@@ -66,13 +66,13 @@ export default function Hero({ movies }: { movies: MovieDetails[] }) {
           {movie.title}
         </h1>
 
-        <div className="mt-4 flex flex-wrap items-center gap-2 text-sm motion-safe:animate-fade-up [animation-delay:200ms]">
+        <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm motion-safe:animate-fade-up [animation-delay:200ms]">
           {movie.genres.slice(0, 3).map((g) => (
             <span key={g.id} className="rounded-full bg-white px-3 py-1 text-xs font-medium text-black">
               {g.name}
             </span>
           ))}
-          <span className="ml-2 flex items-center gap-1 text-white/80">
+          <span className="flex items-center gap-1 text-white/80">
             <CalendarOutlined /> {movie.release_date.slice(0, 4)}
           </span>
           <span className="flex items-center gap-1 text-white/80">

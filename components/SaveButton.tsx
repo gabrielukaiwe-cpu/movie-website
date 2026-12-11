@@ -36,7 +36,7 @@ export default function SaveButton({
       type="button"
       onClick={() => toggle(list, item)}
       aria-pressed={saved}
-      className={`flex items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold text-white transition ${
+      className={`flex min-w-40 items-center justify-center gap-2 rounded-md px-4 py-2.5 text-xs font-semibold sm:px-5 sm:text-sm text-white transition ${
         variant === 'solid'
           ? 'bg-brand hover:bg-red-700'
           : `border border-brand hover:bg-brand/20 ${saved ? 'bg-brand/20' : ''}`

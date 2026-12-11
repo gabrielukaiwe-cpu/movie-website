@@ -43,8 +43,8 @@ export default function PosterCard({
         )}
       </div>
 
-      <div className="mt-2 flex items-center justify-between gap-2">
-        <h3 className="truncate text-xs font-medium md:text-sm">{title}</h3>
+      <div className="mt-3 flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+        <h3 className="w-full truncate text-xs font-medium sm:w-auto md:text-sm">{title}</h3>
         <div className="flex shrink-0 items-center gap-1.5 text-[10px]">
           <span className="rounded bg-brand px-1.5 py-0.5 font-semibold">{badge}</span>
           <span className="flex items-center gap-1 rounded border border-brand px-1.5 py-0.5">

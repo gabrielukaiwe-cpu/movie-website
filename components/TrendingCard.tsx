@@ -35,10 +35,10 @@ export default function TrendingCard({ movie }: { movie: MovieDetails }) {
         </span>
       </div>
 
-      <div className="mt-3 flex items-center justify-between gap-3">
-        <h3 className="truncate text-lg font-semibold">{movie.title}</h3>
+      <div className="mt-3 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+        <h3 className="w-full truncate text-base font-semibold sm:w-auto sm:text-lg">{movie.title}</h3>
         <div className="flex shrink-0 gap-2">
-          {movie.genres.slice(0, 3).map((g) => (
+          {movie.genres.slice(0, 2).map((g) => (
             <span key={g.id} className="rounded-md bg-brand px-2 py-1 text-xs">
               {g.name}
             </span>

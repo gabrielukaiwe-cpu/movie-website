@@ -44,7 +44,7 @@ export default function NotificationBell() {
                     />
                   )}
                 </div>
-                 <div className="min-w-0 max-w-[200px]">
+                <div className="min-w-0 flex-1">
                   <p className="truncate text-sm">{n.title}</p>
                   <p className="text-xs opacity-60">{n.date ? formatLongDate(n.date) : ''}</p>
                 </div>
@@ -64,7 +64,7 @@ export default function NotificationBell() {
         onClick: ({ key }) => {
           if (key !== 'empty') router.push(`/movie/${key}`)
         },
-         style: { width: 300, maxHeight: 400, overflowY: 'auto', overflowX: 'hidden' },
+        style: { width: '85vw', maxWidth: 320, maxHeight: '60vh', overflowY: 'auto', overflowX: 'hidden' },
       }}
     >
       <button type="button" aria-label="Notifications" className="flex items-center">

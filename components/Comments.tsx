@@ -160,13 +160,13 @@ export default function Comments({ storageKey }: { storageKey: string }) {
         <Avatar size={48} className="shrink-0" style={{ backgroundColor: '#333333' }}>
           {(name.trim()[0] ?? 'G').toUpperCase()}
         </Avatar>
-        <div className="flex-1 space-y-2">
+        <div className="flex min-w-0 flex-1 flex-col items-start gap-3">
           <Input
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name (optional)"
             maxLength={40}
-            className="max-w-xs"
+            className="w-full sm:w-1/2"
           />
           <Input.TextArea
             value={text}
@@ -174,6 +174,7 @@ export default function Comments({ storageKey }: { storageKey: string }) {
             placeholder="Write your comments here..."
             autoSize={{ minRows: 2, maxRows: 6 }}
             maxLength={500}
+            className="w-full"
           />
           <Button type="primary" onClick={post} disabled={!text.trim()}>
             Post comment
