@@ -4,11 +4,17 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { Avatar, Drawer, Dropdown } from 'antd'
-import { DownOutlined, HeartOutlined, MenuOutlined, SearchOutlined } from '@ant-design/icons'
+import {
+  CloseOutlined,
+  DownOutlined,
+  HeartOutlined,
+  MenuOutlined,
+  SearchOutlined,
+} from '@ant-design/icons'
 import AuthModal from '@/components/AuthModal'
 import NotificationBell from '@/components/NotificationBell'
 import { useAuth } from '@/lib/auth'
-import { COUNTRIES, GENRES } from '@/lib/constants'
+import { GENRES } from '@/lib/constants'
 
 const browseLinks = [
   { label: 'Movies', href: '/browse/movies' },
@@ -32,6 +38,7 @@ export default function Navbar() {
   const router = useRouter()
   const { user, logOut } = useAuth()
   const [open, setOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
   const [authMode, setAuthMode] = useState<'login' | 'signup' | null>(null)
 
   const firstName = user?.name.split(' ')[0]
@@ -51,12 +58,6 @@ export default function Navbar() {
     style: menuStyle,
   }
 
-  const countryMenu = {
-    items: COUNTRIES.map((c) => ({ key: c.code.toLowerCase(), label: c.name })),
-    onClick: ({ key }: { key: string }) => router.push(`/country/${key}`),
-    style: menuStyle,
-  }
-
   const accountMenu = {
     items: [
       { key: 'my-list', label: 'My List' },
@@ -70,6 +71,7 @@ export default function Navbar() {
     const q = new FormData(e.currentTarget).get('q')?.toString().trim()
     if (!q) return
     setOpen(false)
+    setSearchOpen(false)
     router.push(`/search?q=${encodeURIComponent(q)}`)
   }
 
@@ -78,13 +80,29 @@ export default function Navbar() {
     setAuthMode('login')
   }
 
+  // The 🔍 icon. Click it to open the search box, click again to close it.
+  const searchToggle = (
+    <button
+      type="button"
+      aria-label={searchOpen ? 'Close search' : 'Open search'}
+      aria-expanded={searchOpen}
+      onClick={() => setSearchOpen((v) => !v)}
+      className="text-lg text-white/80 transition hover:text-white"
+    >
+      {searchOpen ? <CloseOutlined /> : <SearchOutlined />}
+    </button>
+  )
+
+  // The search box itself. Only shows when searchOpen is true.
   const searchBar = (
     <form onSubmit={handleSearch} role="search" className="relative w-full">
       <input
         name="q"
         type="search"
+        autoFocus
         placeholder="Search movies......"
         aria-label="Search movies and series"
+        onKeyDown={(e) => e.key === 'Escape' && setSearchOpen(false)}
         className="h-10 w-full rounded-full bg-white pl-5 pr-11 text-sm text-black outline-none placeholder:text-black/50 focus:ring-2 focus:ring-brand"
       />
       <button
@@ -103,47 +121,38 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-black/80 backdrop-blur">
       {/* Desktop */}
-      <nav className="mx-auto hidden h-16 max-w-6xl items-center justify-between gap-8 px-8 xl:flex">
+      <nav className="mx-auto hidden h-16 max-w-7xl items-center justify-between gap-10 px-6 xl:flex">
         <Logo />
 
-        <div className="flex flex-1 items-center justify-center gap-8">
-          <ul className="flex items-center gap-6">
-            <li>
-              <Link href="/" className={linkClass(isActive('/'))}>Home</Link>
+        <ul className="flex items-center gap-8">
+          <li>
+            <Link href="/" className={linkClass(isActive('/'))}>Home</Link>
+          </li>
+          <li>
+            <Dropdown menu={genreMenu}>
+              <button className={linkClass(isActive('/genre'))}>
+                Genre <DownOutlined className="text-[10px]" />
+              </button>
+            </Dropdown>
+          </li>
+          {browseLinks.map((link) => (
+            <li key={link.label}>
+              <Link href={link.href} className={linkClass(isActive(link.href))}>
+                {link.label}
+              </Link>
             </li>
-            <li>
-              <Dropdown menu={genreMenu}>
-                <button className={linkClass(isActive('/genre'))}>
-                  Genre <DownOutlined className="text-[10px]" />
-                </button>
-              </Dropdown>
-            </li>
-            <li>
-              <Dropdown menu={countryMenu}>
-                <button className={linkClass(isActive('/country'))}>
-                  Country <DownOutlined className="text-[10px]" />
-                </button>
-              </Dropdown>
-            </li>
-          </ul>
-
-          <div className="w-full max-w-xs">{searchBar}</div>
-
-          <ul className="flex items-center gap-6">
-            {browseLinks.map((link) => (
-              <li key={link.label}>
-                <Link href={link.href} className={linkClass(isActive(link.href))}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+          ))}
+        </ul>
 
         <div className="flex items-center gap-6">
-          <Link href="/my-list" className={linkClass(isActive('/my-list'))}>
-            <HeartOutlined /> My List
-          </Link>
+          {searchOpen && <div className="w-64">{searchBar}</div>}
+          {searchToggle}
+
+          {!user && (
+            <Link href="/my-list" className={linkClass(isActive('/my-list'))}>
+              <HeartOutlined /> My List
+            </Link>
+          )}
 
           {user ? (
             <Dropdown menu={accountMenu} placement="bottomRight">
@@ -170,15 +179,18 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile and tablet */}
-      <div className="px-4 pb-3 xl:hidden">
+      <div className="px-4 xl:hidden">
         <div className="flex h-14 items-center justify-between">
           <button aria-label="Open menu" onClick={() => setOpen(true)} className="text-xl text-white">
             <MenuOutlined />
           </button>
           <Logo />
-          <NotificationBell />
+          <div className="flex items-center gap-4">
+            {searchToggle}
+            <NotificationBell />
+          </div>
         </div>
-        {searchBar}
+        {searchOpen && <div className="pb-3">{searchBar}</div>}
       </div>
 
       <Drawer title={<Logo />} placement="left" open={open} onClose={() => setOpen(false)}>
@@ -237,20 +249,6 @@ export default function Navbar() {
           {GENRES.map((g) => (
             <Link key={g.id} href={`/genre/${g.id}`} onClick={() => setOpen(false)} className={chipClass}>
               {g.name}
-            </Link>
-          ))}
-        </div>
-
-        <p className="mb-3 mt-8 text-xs uppercase tracking-wider text-white/40">Countries</p>
-        <div className="flex flex-wrap gap-2">
-          {COUNTRIES.map((c) => (
-            <Link
-              key={c.code}
-              href={`/country/${c.code.toLowerCase()}`}
-              onClick={() => setOpen(false)}
-              className={chipClass}
-            >
-              {c.name}
             </Link>
           ))}
         </div>

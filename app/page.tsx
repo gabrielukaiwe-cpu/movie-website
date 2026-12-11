@@ -27,7 +27,7 @@ export default async function Home() {
   const [heroMovies, trendingMovies, recentShows, newMovies, newShows] = await Promise.all([
     Promise.all(withBackdrop.slice(0, 5).map((m) => getMovieDetails(m.id))),
     Promise.all(withBackdrop.slice(5, 8).map((m) => getMovieDetails(m.id))),
-    Promise.all(onTheAir.slice(0, 10).map((s) => getShowDetails(s.id))),
+    Promise.all(onTheAir.slice(0, 5).map((s) => getShowDetails(s.id))),
     Promise.all(nowPlaying.slice(0, 4).map((m) => getMovieDetails(m.id))),
     Promise.all(onTheAir.slice(10, 14).map((s) => getShowDetails(s.id))),
   ])
@@ -37,7 +37,7 @@ export default async function Home() {
       <Hero movies={heroMovies} />
       <RecentlyUpdated shows={recentShows} />
 
-      <section className="mx-auto max-w-6xl px-4 py-8 md:px-8">
+      <section className="mx-auto max-w-6xl px-4 py-6 md:px-8 md:py-8">
                 <SectionHeader title="Trending" href="/browse/trending" />
         <div className="grid gap-6 md:grid-cols-3">
           {trendingMovies.map((movie) => (
@@ -46,7 +46,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-8 md:px-8">
+      <section className="mx-auto max-w-6xl px-4 py-6 md:px-8 md:py-8">
         <SectionHeader title="New Release - Movies" href="/browse/new-movies" />
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-4">
           {newMovies.map((movie) => (
@@ -63,7 +63,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-8 md:px-8">
+      <section className="mx-auto max-w-6xl px-4 py-6 md:px-8 md:py-8">
         <SectionHeader title="New Release - Series" href="/browse/new-series" />
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-4">
           {newShows.map((show) => {

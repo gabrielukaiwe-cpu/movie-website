@@ -25,7 +25,7 @@ export default function RootLayout({
         <Suspense fallback={null}>
                     <Providers>
             <Navbar />
-            {children}
+            <div className="min-h-screen">{children}</div>
                         <Footer />
           </Providers>
         </Suspense>

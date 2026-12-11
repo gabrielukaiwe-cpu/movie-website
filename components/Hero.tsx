@@ -26,7 +26,7 @@ export default function Hero({ movies }: { movies: MovieDetails[] }) {
   const movie = movies[active]
 
   return (
-    <section className="relative w-full overflow-hidden">
+    <section className="relative flex min-h-[calc(100svh-3.5rem)] w-full flex-col justify-end overflow-hidden xl:min-h-[calc(100svh-4rem)]">
       {/* Background images (fade between slides) */}
       {movies.map((m, i) => (
         <Image
@@ -47,15 +47,15 @@ export default function Hero({ movies }: { movies: MovieDetails[] }) {
       <div className="absolute inset-0 bg-linear-to-r from-black/70 to-transparent" />
 
       {/* Content: normal flow, so nothing overlaps */}
-      <div key={movie.id} className="relative mx-auto max-w-6xl px-4 pb-20 pt-32 md:px-8 md:pt-48">
-        <div className="mb-10 flex justify-center gap-3 motion-safe:animate-fade-up">
+      <div key={movie.id} className="relative mx-auto w-full max-w-6xl px-4 pb-16 pt-24 md:px-8 md:pb-20">
+        <div className="mb-6 flex flex-wrap justify-start gap-3 motion-safe:animate-fade-up md:mb-10 md:justify-center">
           <Link
             href={`/movie/${movie.id}`}
             className="flex items-center gap-2 rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700"
           >
             Watch Now <PlayCircleFilled />
           </Link>
-                   <SaveButton
+          <SaveButton
             list="watchLater"
             variant="outline"
             item={{ id: movie.id, type: 'movie', title: movie.title, posterPath: movie.poster_path }}
