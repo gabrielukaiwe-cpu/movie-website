@@ -9,6 +9,12 @@
     from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: translateY(0); }
   } 
+  --animate-slide-down: slide-down 0.2s ease-out both;
+
+  @keyframes slide-down {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
   --animate-marquee: marquee 40s linear infinite;
 
   @keyframes marquee {
@@ -34,10 +40,15 @@ body {
   overflow-x: clip;
   overscroll-behavior-x: none;
 }
-/* One page width for EVERYTHING (navbar, pages, footer), so it all lines up.
-   92% of the screen, never wider than 1440px. */
+/* One page width for EVERYTHING (navbar, pages, footer), so it all lines up
+   with the navbar line Goodness approved.
+   Phones/tablets: 92% of the screen. Laptops: 94%. Never wider than 1232px. */
 @utility page-container {
   width: 92%;
-  max-width: 1440px;
+  max-width: 1232px;
   margin-inline: auto;
+
+  @media (width >= 1024px) {
+    width: 94%;
+  }
 }

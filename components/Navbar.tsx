@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Avatar, Drawer, Dropdown } from 'antd'
 import {
   CloseOutlined,
@@ -39,6 +39,27 @@ export default function Navbar() {
   const { user, logOut } = useAuth()
   const [open, setOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
+
+  // While search is open: a click outside the navbar, or the Esc key, closes it
+  useEffect(() => {
+    if (!searchOpen) return
+    const onClick = (e: MouseEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setSearchOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSearchOpen(false)
+    }
+    // put the cursor in whichever search box is visible (desktop or phone)
+    const boxes = headerRef.current?.querySelectorAll<HTMLInputElement>('input[name="q"]') ?? []
+    Array.from(boxes).find((box) => box.offsetParent !== null)?.focus()
+    document.addEventListener('mousedown', onClick)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onClick)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [searchOpen])
   const [authMode, setAuthMode] = useState<'login' | 'signup' | null>(null)
 
   const firstName = user?.name.split(' ')[0]
@@ -99,16 +120,15 @@ export default function Navbar() {
       <input
         name="q"
         type="search"
-        autoFocus
-        placeholder="Search movies......"
+        placeholder="Search movies"
         aria-label="Search movies and series"
         onKeyDown={(e) => e.key === 'Escape' && setSearchOpen(false)}
-        className="h-10 w-full rounded-full border border-white/15 bg-neutral-900/90 pl-5 pr-11 text-sm text-white outline-none backdrop-blur-md placeholder:text-white/50 focus:border-brand"
+        className="h-10 w-full rounded-full border border-white/15 bg-neutral-900/90 pl-4 pr-10 text-sm text-white outline-none backdrop-blur-md placeholder:text-white/50 focus:border-brand"
       />
       <button
         type="submit"
         aria-label="Search"
-        className="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white"
+        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/70 hover:text-white"
       >
         <SearchOutlined />
       </button>
@@ -119,12 +139,16 @@ export default function Navbar() {
     'rounded-full border border-white/15 px-3 py-1 text-xs text-white/80 transition hover:border-brand hover:text-white'
 
   return (
-    <header className="sticky top-0 z-50 bg-black/80 backdrop-blur">
+    <header ref={headerRef} className="sticky top-0 z-50 bg-black/80 backdrop-blur">
       {/* Desktop */}
-      <nav className="page-container hidden h-16 items-center justify-between gap-8 xl:flex">
-        <Logo />
+      {/* 3 columns: logo | links | icons. The links sit in the exact middle
+          whenever there is room, and only slide left if the icons need the space. */}
+      <nav className="page-container hidden h-16 grid-cols-[1fr_auto_1fr] items-center gap-8 xl:grid">
+        <div className="justify-self-start">
+          <Logo />
+        </div>
 
-        <ul className="flex items-center gap-8">
+        <ul className="flex items-center gap-7">
           <li>
             <Link href="/" className={linkClass(isActive('/'))}>Home</Link>
           </li>
@@ -144,8 +168,20 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-6">
-          {searchToggle}
+        <div className="flex items-center gap-5 justify-self-end whitespace-nowrap">
+          {/* Search box: its space is ALWAYS saved (w-44), it is just invisible when closed.
+              So opening it never moves or covers anything in the navbar. */}
+          <div className="flex items-center gap-3">
+            <div
+              aria-hidden={!searchOpen}
+              className={`w-44 transition duration-200 ${
+                searchOpen ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-2 opacity-0'
+              }`}
+            >
+              {searchOpen && searchBar}
+            </div>
+            {searchToggle}
+          </div>
 
           {!user && (
             <Link href="/my-list" className={linkClass(isActive('/my-list'))}>
@@ -193,9 +229,9 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Search bar: drops down UNDER the navbar, so the navbar itself never changes */}
+      {/* Phones/tablets only: search drops down just below the navbar */}
       {searchOpen && (
-        <div className="absolute inset-x-0 top-full border-b border-white/10 bg-black/85 py-3 backdrop-blur-md">
+        <div className="absolute inset-x-0 top-full border-b xl:hidden border-white/10 bg-black/85 py-3 backdrop-blur-md motion-safe:animate-slide-down">
           <div className="page-container">
             <div className="mx-auto w-full md:w-1/2">{searchBar}</div>
           </div>
